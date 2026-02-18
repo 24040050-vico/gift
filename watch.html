@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Me 🎬</title>
+  <link rel="stylesheet" href="styles/watch.css">
+  <style id="page-fade">
+    body { animation: pageFadeIn 0.9s ease both; }
+    @keyframes pageFadeIn {
+      0%   { opacity: 0; filter: blur(10px) brightness(1.6); }
+      40%  { opacity: 0.5; filter: blur(4px) brightness(1.2); }
+      100% { opacity: 1; filter: blur(0px) brightness(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Watch <em>Me</em></h1>
+    <p>✦ made with love, just for you ✦</p>
+  </div>
+
+  <!-- SOBRE ANIMADO -->
+  <div class="envelope-wrap" id="envelopeBtn">
+
+    <!-- SVG Sobre -->
+    <svg class="envelope-svg" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sombra/base del sobre -->
+      <rect x="10" y="40" width="180" height="110" rx="10" fill="rgba(255,255,255,0.15)"/>
+      <!-- Cuerpo del sobre -->
+      <rect x="10" y="40" width="180" height="110" rx="10" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <!-- Líneas diagonales del sobre -->
+      <line x1="10" y1="150" x2="90" y2="95" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <line x1="190" y1="150" x2="110" y2="95" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <!-- Solapa (flap) — se abre al hacer clic -->
+      <path class="flap"
+        d="M10 48 Q100 105 190 48 L190 42 Q100 98 10 42 Z"
+        fill="rgba(255,255,255,0.32)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+      <!-- Línea central del sobre -->
+      <path d="M10 48 L100 100 L190 48" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+      <!-- Corazón que sube al abrirse -->
+      <path class="heart-pop"
+        d="M100 72 C100 66, 106 62, 106 68 C106 62, 112 66, 112 72 C112 78, 106 84, 106 84 C106 84, 100 78, 100 72 Z"
+        fill="white"/>
+      <!-- Sello/detalle decorativo -->
+      <circle cx="100" cy="95" r="8" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+      <text x="100" y="99" text-anchor="middle" font-size="8" fill="white" font-family="serif">♥</text>
+    </svg>
+
+    <span class="envelope-hint">✦ toca para abrir ✦</span>
+  </div>
+
+  <!-- BOTÓN VOLVER -->
+  <div class="hearts-row">♥ ♥ ♥</div>
+  <div class="bottom-btn">
+    <a href="gift.html" class="btn-back">volver 💕</a>
+  </div>
+
+  <!-- MODAL CON VIDEO -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <video id="myVideo" controls>
+        <source src="video/WhatsApp Video 2026-02-17 at 9.59.21 PM.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const videoModal  = document.getElementById('videoModal');
+    const closeBtn    = document.getElementById('closeBtn');
+    const myVideo     = document.getElementById('myVideo');
+
+    // Abrir modal al clic en el sobre
+    envelopeBtn.addEventListener('click', () => {
+      envelopeBtn.classList.add('opening');
+
+      // Espera la animación del sobre y luego abre el modal
+      setTimeout(() => {
+        videoModal.classList.add('active');
+        myVideo.play();
+      }, 600);
+    });
+
+    // Cerrar modal con botón X
+    closeBtn.addEventListener('click', () => {
+      videoModal.classList.remove('active');
+      myVideo.pause();
+      myVideo.currentTime = 0;
+      envelopeBtn.classList.remove('opening');
+    });
+
+    // Cerrar modal al hacer clic fuera del video
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        videoModal.classList.remove('active');
+        myVideo.pause();
+        myVideo.currentTime = 0;
+        envelopeBtn.classList.remove('opening');
+      }
+    });
+  </script>
+
+</body>
+</html>

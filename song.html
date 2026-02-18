@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Song 🎵</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 30% 40%, #ff7b7b 0%, #e63a3a 50%, #c81e1e 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 50px 20px 60px;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    body::before { top: -80px; left: -80px; width: 300px; height: 300px; }
+    body::after  { bottom: -100px; right: -80px; width: 400px; height: 400px; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+    }
+
+    .header h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .header p {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .video-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .song-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      animation: pulse 2.5s ease infinite alternate;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+      100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+    }
+
+    .song-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .song-text span {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      font-weight: 300;
+    }
+
+    .player-zone {
+      background: linear-gradient(160deg, #1a0505 0%, #2d0a0a 50%, #1a0505 100%);
+      padding: 40px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .vinyl {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #111 0deg, #222 20deg, #111 40deg,
+        #222 60deg, #111 80deg, #222 100deg,
+        #111 120deg, #222 140deg, #111 160deg,
+        #222 180deg, #111 200deg, #222 220deg,
+        #111 240deg, #222 260deg, #111 280deg,
+        #222 300deg, #111 320deg, #222 340deg, #111 360deg
+      );
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,0.06),
+        0 0 0 14px rgba(0,0,0,0.3),
+        0 0 0 16px rgba(255,255,255,0.03),
+        0 0 50px rgba(230,58,58,0.5),
+        0 10px 40px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .vinyl-center {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ff7b7b, #e63a3a, #c81e1e);
+      border: 2px solid rgba(255,255,255,0.25);
+      box-shadow: 0 0 12px rgba(230,58,58,0.6);
+    }
+
+    .sound-waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 28px;
+    }
+
+    .wave {
+      width: 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.5);
+      animation: wave 0.8s ease-in-out infinite alternate;
+    }
+    .wave:nth-child(1) { height: 8px;  animation-delay: 0s; }
+    .wave:nth-child(2) { height: 20px; animation-delay: 0.12s; }
+    .wave:nth-child(3) { height: 13px; animation-delay: 0.24s; }
+    .wave:nth-child(4) { height: 25px; animation-delay: 0.08s; }
+    .wave:nth-child(5) { height: 10px; animation-delay: 0.2s; }
+    .wave:nth-child(6) { height: 18px; animation-delay: 0.16s; }
+    .wave:nth-child(7) { height: 8px;  animation-delay: 0.04s; }
+
+    @keyframes wave {
+      0%   { transform: scaleY(0.3); opacity: 0.3; }
+      100% { transform: scaleY(1);   opacity: 0.9; }
+    }
+
+    .track-info {
+      text-align: center;
+    }
+
+    .track-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .track-info p {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .play-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      color: white;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .play-btn:hover {
+      background: rgba(255,255,255,0.95);
+      color: #e63a3a;
+      transform: scale(1.07) translateY(-3px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+      border-color: white;
+    }
+
+    .play-btn svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .hint {
+      font-size: 0.65rem;
+      opacity: 0.35;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hearts-row {
+      text-align: center;
+      font-size: 20px;
+      opacity: 0.4;
+      margin: 30px 0 16px;
+      letter-spacing: 12px;
+      animation: heartPulse 2.5s ease infinite alternate;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes heartPulse {
+      0%   { opacity: 0.2; }
+      100% { opacity: 0.5; }
+    }
+
+    .bottom-btn {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-back {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 16px 48px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.7);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-back:hover {
+      background: rgba(255,255,255,0.95);
+      color: #e63a3a;
+      transform: scale(1.06) translateY(-3px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.2);
+      border-color: white;
+    }
+  </style>
+  <style id="page-fade">
+    body { animation: pageFadeIn 0.9s ease both; }
+    @keyframes pageFadeIn {
+      0%   { opacity: 0; filter: blur(10px) brightness(1.6); }
+      40%  { opacity: 0.5; filter: blur(4px) brightness(1.2); }
+      100% { opacity: 1; filter: blur(0px) brightness(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Our <em>Song</em></h1>
+    <p>✦ this one's for you ✦</p>
+  </div>
+
+  <div class="video-card">
+
+    <div class="song-info">
+      <div class="song-icon">🎵</div>
+      <div class="song-text">
+        <strong>Those Eyes</strong>
+        <span>New West · 2023</span>
+      </div>
+    </div>
+
+    <div class="player-zone">
+
+      <div class="vinyl">
+        <div class="vinyl-center"></div>
+      </div>
+
+      <div class="sound-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+      </div>
+
+      <div class="track-info">
+        <h3>Those Eyes</h3>
+        <p>New West</p>
+      </div>
+
+      <a href="https://youtu.be/wkSjA-FkmsY?si=oxSuLimK3ECCHZSW" target="_blank" class="play-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        escuchar en YouTube
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hearts-row">♥ ♥ ♥</div>
+  <div class="bottom-btn">
+    <a href="gift.html" class="btn-back">volver 💕</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/gift.css">
+  <style id="page-fade">
+    body { animation: pageFadeIn 0.9s ease both; }
+    @keyframes pageFadeIn {
+      0%   { opacity: 0; filter: blur(10px) brightness(1.6); }
+      40%  { opacity: 0.5; filter: blur(4px) brightness(1.2); }
+      100% { opacity: 1; filter: blur(0px) brightness(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>THESE ARE FOR YOU</h1>
+  <p>I hope you like it, i love you!!.</p>
+
+  <div class="grid">
+
+    <!-- 1. MEMORIES — Polaroid con corazón -->
+    <div class="card" onclick="window.location.href='memories.html'" style="cursor:pointer;">
+      <div class="icon photo">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Marco polaroid -->
+          <rect class="photo-base" x="5" y="4" width="28" height="26" rx="3" fill="rgba(255,255,255,0.3)"/>
+          <rect class="photo-frame" x="5" y="4" width="28" height="26" rx="3" stroke="white" stroke-width="2.2" fill="none"/>
+          <!-- Base blanca tipo polaroid -->
+          <rect x="7" y="24" width="24" height="4" rx="1" fill="rgba(255,255,255,0.4)" class="photo-base"/>
+          <!-- Montaña simple dentro -->
+          <polygon class="photo-mountain" points="8,22 14,13 20,22" fill="rgba(255,255,255,0.7)"/>
+          <polygon class="photo-mountain" points="16,22 22,15 29,22" fill="white"/>
+          <!-- Solecito -->
+          <circle class="photo-sun" cx="26" cy="10" r="3" fill="rgba(255,255,255,0.8)"/>
+          <!-- Corazón pequeño en la esquina -->
+          <path class="photo-heart"
+            d="M9 32 C9 30.5, 11 29, 11 31 C11 29, 13 30.5, 13 32 C13 33.5, 11 35, 11 35 C11 35, 9 33.5, 9 32 Z"
+            fill="white"/>
+        </svg>
+      </div>
+      <span>Memories</span>
+    </div>
+
+    <!-- 2. WATCH ME — Círculo Play con aro giratorio -->
+    <div class="card" onclick="window.location.href='watch.html'" style="cursor:pointer;">
+      <div class="icon video">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Aro exterior con puntos (el que gira) -->
+          <circle class="spin-ring play-ring" cx="19" cy="19" r="16"
+            stroke="white" stroke-width="2"
+            stroke-dasharray="6 4"
+            stroke-linecap="round"/>
+          <!-- Círculo interior sólido -->
+          <circle cx="19" cy="19" r="10" fill="rgba(255,255,255,0.25)" stroke="white" stroke-width="1.5" class="play-ring"/>
+          <!-- Triángulo play -->
+          <polygon class="play-arrow"
+            points="15,13 27,19 15,25"
+            fill="white"/>
+          <!-- Puntito decorativo -->
+          <circle class="play-dot" cx="19" cy="4" r="2" fill="rgba(255,255,255,0.6)"/>
+          <circle class="play-dot" cx="19" cy="34" r="2" fill="rgba(255,255,255,0.6)"/>
+        </svg>
+      </div>
+      <span>Watch Me</span>
+    </div>
+
+    <!-- 3. OUR SONG — Dos notas musicales -->
+    <div class="card" onclick="window.location.href='song.html'" style="cursor:pointer;">
+      <div class="icon music">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Nota A -->
+          <g class="note-a">
+            <ellipse class="note-fill" cx="10" cy="27" rx="5" ry="3.5" fill="white"/>
+            <line class="note-stroke" x1="15" y1="27" x2="15" y2="10" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <line class="note-stroke" x1="15" y1="10" x2="24" y2="13" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Nota B -->
+          <g class="note-b">
+            <ellipse class="note-fill" cx="24" cy="30" rx="5" ry="3.5" fill="white"/>
+            <line class="note-stroke" x1="29" y1="30" x2="29" y2="13" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Corchete que une las dos notas -->
+          <line class="note-stroke" x1="15" y1="10" x2="29" y2="13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Brillitos -->
+          <circle fill="rgba(255,255,255,0.5)" cx="5" cy="10" r="1.5"/>
+          <circle fill="rgba(255,255,255,0.4)" cx="33" cy="8"  r="1"/>
+          <circle fill="rgba(255,255,255,0.3)" cx="7"  cy="17" r="1"/>
+        </svg>
+      </div>
+      <span>Song</span>
+    </div>
+
+    <!-- 4. OPEN ME — Sobre con corazón que sale -->
+    <div class="card" onclick="window.location.href='letter.html'" style="cursor:pointer;">
+      <div class="icon envelope">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cuerpo del sobre -->
+          <rect class="env-body" x="4" y="13" width="30" height="20" rx="3"
+            fill="rgba(255,255,255,0.25)" stroke="white" stroke-width="2"/>
+          <!-- Solapa (triángulo) -->
+          <path class="env-flap"
+            d="M4 15 L19 24 L34 15"
+            stroke="white" stroke-width="2" fill="rgba(255,255,255,0.15)" stroke-linejoin="round"/>
+          <!-- Líneas decorativas del sobre -->
+          <line x1="4" y1="33" x2="14" y2="24" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <line x1="34" y1="33" x2="24" y2="24" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <!-- Corazón que sale al hover -->
+          <path class="env-heart"
+            d="M19 10 C19 7.5, 22 6, 22 9 C22 6, 25 7.5, 25 10 C25 12.5, 22 15, 22 15 C22 15, 19 12.5, 19 10 Z"
+            fill="white" opacity="0"/>
+        </svg>
+      </div>
+      <span>Open Me</span>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/gift.js"></script>
+</body>
+</html>

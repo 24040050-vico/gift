@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hello My Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SPLINE VIEWER (SOLO UNA VEZ) -->
+  <script
+    type="module"
+    src="https://unpkg.com/@splinetool/viewer@1.12.51/build/spline-viewer.js">
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <!-- CONTENEDOR SPLINE (AISLADO) -->
+  <div class="spline-container">
+    <spline-viewer
+      url="https://prod.spline.design/mI47mzvoXaoFHNQw/scene.splinecode">
+    </spline-viewer>
+  </div>
+
+  <!-- CAPA UI (BOTONES, FUERA DE SPLINE) -->
+  <div class="ui-layer">
+    <button class="btn yes" id="yesBtn">YES PLEASE</button>
+    <button class="btn no" id="noBtn">NO THANKS</button>
+  </div>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
